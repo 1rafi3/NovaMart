@@ -1,6 +1,10 @@
 import type { ApiResponse, Category, Product, Review, User } from './types';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  (typeof window !== 'undefined' && window.location.port === '5173'
+    ? 'http://localhost:5000/api'
+    : '/api');
 
 const getHeaders = (token?: string | null): HeadersInit => {
   const headers: HeadersInit = {
