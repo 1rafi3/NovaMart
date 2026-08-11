@@ -7,6 +7,20 @@ import reviewRoutes from './review.routes';
 
 const router = Router();
 
+router.get('/', (_req, res) => {
+  return res.json({
+    success: true,
+    message: 'NovaMart REST API Endpoints Index',
+    endpoints: {
+      auth: '/api/auth',
+      users: '/api/users',
+      categories: '/api/categories',
+      products: '/api/products',
+      reviews: '/api/reviews',
+    },
+  });
+});
+
 router.use('/auth', authRoutes);
 router.use('/users', userRoutes);
 router.use('/categories', categoryRoutes);
